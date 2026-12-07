@@ -1,1 +1,94 @@
+# Kode warna pakai &  (&a hijau, &c merah, &6 emas, &d pink, &b aqua, &l tebal)
 
+compass:
+  name: "&6&lMenu Server &e(Klik Kanan)"
+  lore:
+    - "&7Klik kanan untuk memilih tujuan"
+  slot: 4                # posisi di hotbar (0-8)
+  give-on-join: true
+  # Compass hanya diberikan di world ini (nama world Multiverse). Kosongkan "" untuk semua world.
+  lobby-world: "lobby"
+
+# Isi slot kosong menu dengan kaca warna-warni
+rainbow-filler: true
+
+# Cara tiap tombol bekerja:
+#   commands: daftar perintah. Awalan "console:" (default) atau "player:"
+#   menu: buka menu lain
+# %player% diganti nama pemain.
+# Default pakai Multiverse-Core 5: "mv tp %player% <nama world>"
+# Kalau versimu pakai format lama, ganti jadi "mvtp %player% <nama world>"
+menus:
+  main:
+    title: "&6&lPilih Tujuan"
+    size: 27
+    items:
+      smp:
+        slot: 11
+        material: GRASS_BLOCK
+        name: "&a&lSMP"
+        lore:
+          - "&7Survival Multiplayer"
+          - ""
+          - "&eKlik untuk teleport!"
+        commands:
+          - "mv tp %player% smp"
+      pvp:
+        slot: 13
+        material: DIAMOND_SWORD
+        name: "&c&lPvP"
+        lore:
+          - "&7Arena pertarungan"
+          - ""
+          - "&eKlik untuk teleport!"
+        commands:
+          - "mv tp %player% pvp"
+      minigames:
+        slot: 15
+        material: NETHER_STAR
+        name: "&d&lMinigames"
+        lore:
+          - "&7Tower of Fortune, One Block,"
+          - "&7Skyblock"
+          - ""
+          - "&eKlik untuk membuka!"
+        menu: minigames
+  minigames:
+    title: "&d&lMinigames"
+    size: 27
+    items:
+      tof:
+        slot: 11
+        material: GOLD_BLOCK
+        name: "&6&lTower of Fortune"
+        lore:
+          - "&7Bertahan sampai akhir!"
+          - ""
+          - "&eKlik untuk join!"
+        commands:
+          - "player:tof join"
+      oneblock:
+        slot: 13
+        material: GRASS_BLOCK
+        name: "&2&lOne Block"
+        lore:
+          - "&7Mulai dari satu block"
+          - ""
+          - "&eKlik untuk teleport!"
+        commands:
+          - "mv tp %player% oneblock"
+      skyblock:
+        slot: 15
+        material: SEA_LANTERN
+        name: "&b&lSkyblock"
+        lore:
+          - "&7Pulau di langit"
+          - ""
+          - "&eKlik untuk teleport!"
+        commands:
+          - "mv tp %player% skyblock"
+      back:
+        slot: 22
+        material: ARROW
+        name: "&f&lKembali"
+        menu: main
