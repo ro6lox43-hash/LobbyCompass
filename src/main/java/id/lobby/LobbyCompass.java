@@ -258,4 +258,4 @@ public class LobbyCompass extends JavaPlugin implements Listener, CommandExecuto
     public void onDrop(PlayerDropItemEvent e) {
         if (isCompass(e.getItemDrop().getItemStack())) e.setCancelled(true);
     }
-    }
+}
