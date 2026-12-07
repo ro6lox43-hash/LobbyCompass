@@ -1,1 +1,13 @@
-
+name: LobbyCompass
+version: 1.0
+main: id.lobby.LobbyCompass
+api-version: '1.21'
+softdepend: [Multiverse-Core]
+commands:
+  lobbycompass:
+    description: Menu compass lobby
+    aliases: [lc, servermenu]
+    usage: /lobbycompass [give|reload]
+permissions:
+  lobbycompass.admin:
+    default: op
