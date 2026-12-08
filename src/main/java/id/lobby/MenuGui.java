@@ -162,7 +162,7 @@ public class MenuGui implements Listener {
             return;
         }
         if (!pl.isAdmin(p)) {
-            Bukkit.getScheduler().runTask(pl, p::closeInventory);
+            Bukkit.getScheduler().runTask(pl, () -> p.closeInventory());
             return;
         }
         Bukkit.getScheduler().runTask(pl, () -> pl.editor.click(p, g, slot, click));
