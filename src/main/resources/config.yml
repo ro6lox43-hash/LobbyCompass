@@ -1,26 +1,30 @@
-# Kode warna pakai &  (&a hijau, &c merah, &6 emas, &d pink, &b aqua, &l tebal)
+# Color codes use &  (&a green, &c red, &6 gold, &d pink, &b aqua, &l bold)
+# You can edit everything below in-game with /lc edit (OP only).
 
 compass:
-  name: "&6&lMenu Server &e(Klik Kanan)"
+  name: "&6&lServer Menu &e(Right Click)"
   lore:
-    - "&7Klik kanan untuk memilih tujuan"
-  slot: 4                # posisi di hotbar (0-8)
+    - "&7Right click to choose a destination"
+  slot: 4                # hotbar slot (0-8)
   give-on-join: true
-  # Compass hanya diberikan di world ini (nama world Multiverse). Kosongkan "" untuk semua world.
+  # The compass is only given in this world (Multiverse world name). Use "" for all worlds.
   lobby-world: "lobby"
 
-# Isi slot kosong menu dengan kaca warna-warni
+# Fill empty menu slots with colorful glass panes
 rainbow-filler: true
 
-# Cara tiap tombol bekerja:
-#   commands: daftar perintah. Awalan "console:" (default) atau "player:"
-#   menu: buka menu lain
-# %player% diganti nama pemain.
-# Default pakai Multiverse-Core 5: "mv tp %player% <nama world>"
-# Kalau versimu pakai format lama, ganti jadi "mvtp %player% <nama world>"
+# Command used by "Teleport to world" buttons (run by the console).
+# %player% = player name, %world% = the world set on the button.
+# Multiverse-Core 5: "mv tp %player% %world%"   Older versions: "mvtp %player% %world%"
+teleport-command: "mv tp %player% %world%"
+
+# A button can have ONE of these actions:
+#   menu: <menu id>        opens another menu
+#   world: <world name>    teleports using teleport-command
+#   commands: [ ... ]      runs commands ("player:" prefix = run as the player)
 menus:
   main:
-    title: "&6&lPilih Tujuan"
+    title: "&6&lChoose Destination"
     size: 27
     items:
       smp:
@@ -30,19 +34,17 @@ menus:
         lore:
           - "&7Survival Multiplayer"
           - ""
-          - "&eKlik untuk teleport!"
-        commands:
-          - "mv tp %player% smp"
+          - "&eClick to teleport!"
+        world: smp
       pvp:
         slot: 13
         material: DIAMOND_SWORD
         name: "&c&lPvP"
         lore:
-          - "&7Arena pertarungan"
+          - "&7Fight arena"
           - ""
-          - "&eKlik untuk teleport!"
-        commands:
-          - "mv tp %player% pvp"
+          - "&eClick to teleport!"
+        world: pvp
       minigames:
         slot: 15
         material: NETHER_STAR
@@ -51,7 +53,7 @@ menus:
           - "&7Tower of Fortune, One Block,"
           - "&7Skyblock"
           - ""
-          - "&eKlik untuk membuka!"
+          - "&eClick to open!"
         menu: minigames
   minigames:
     title: "&d&lMinigames"
@@ -62,9 +64,9 @@ menus:
         material: GOLD_BLOCK
         name: "&6&lTower of Fortune"
         lore:
-          - "&7Bertahan sampai akhir!"
+          - "&7Be the last one standing!"
           - ""
-          - "&eKlik untuk join!"
+          - "&eClick to join!"
         commands:
           - "player:tof join"
       oneblock:
@@ -72,23 +74,21 @@ menus:
         material: GRASS_BLOCK
         name: "&2&lOne Block"
         lore:
-          - "&7Mulai dari satu block"
+          - "&7Start with a single block"
           - ""
-          - "&eKlik untuk teleport!"
-        commands:
-          - "mv tp %player% oneblock"
+          - "&eClick to teleport!"
+        world: oneblock
       skyblock:
         slot: 15
         material: SEA_LANTERN
         name: "&b&lSkyblock"
         lore:
-          - "&7Pulau di langit"
+          - "&7An island in the sky"
           - ""
-          - "&eKlik untuk teleport!"
-        commands:
-          - "mv tp %player% skyblock"
+          - "&eClick to teleport!"
+        world: skyblock
       back:
         slot: 22
         material: ARROW
-        name: "&f&lKembali"
+        name: "&f&lBack"
         menu: main
